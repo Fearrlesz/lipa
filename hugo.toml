@@ -1,4 +1,4 @@
-bbaseURL = "https://fearrlesz.github.io/lipa/"
+baseURL = "https://fearrlesz.github.io/lipa/"
 languageCode = "ru"
 title = "ЛИПА — журнал о внутреннем шторме"
 # статьи лежат в content/posts/
