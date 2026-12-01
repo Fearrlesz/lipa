@@ -53,14 +53,18 @@
       </div>
     </header>
 
-    {{- /* ── визуальная плашка: градиент + постер, если задан ── */ -}}
-    <section
-      class="river-band{{ with $poster }} has-poster{{ end }}"
-      style="--c1:{{ .Params.c1 | default "#26343f" }};--c2:{{ .Params.c2 | default "#151c25" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.32)" }};{{ with $poster }}--poster:url('{{ . }}');{{ end }}">
+    {{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+          (.Params.c1 | default "#26343f")
+          (.Params.c2 | default "#151c25")
+          (.Params.glow | default "rgba(240,163,184,0.32)") -}}
+    {{- with $poster -}}
+      {{- $style = printf "%s--poster:url('%s');" $style . -}}
+    {{- end -}}
+    <section class="river-band{{ with $poster }} has-poster{{ end }}" style="{{ $style | safeCSS }}">
       <div class="num">{{ .Params.num | default "01" }}</div>
-      <div class="band-note">{{ .Params.band_note | default .Site.Params.tagline }}</div>
+      <div class="band-note">{{ .Params.band_note | default .Site.Params.tagline | safeHTML }}</div>
     </section>
-
+   
     <main class="article-body">
       {{ .Content }}
     </main>
