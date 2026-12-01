@@ -1,6 +1,8 @@
 baseURL = "https://fearrlesz.github.io/lipa/"
-languageCode = "ru"
+locale = "ru"
+defaultContentLanguage = "ru"
 title = "ЛИПА — журнал о внутреннем шторме"
+disableKinds = ["taxonomy", "term"]
 # статьи лежат в content/posts/
 
 [pagination]

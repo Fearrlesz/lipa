@@ -1,4 +1,6 @@
 public/
 resources/_gen/
+.hugo_build.lock
+lipa-work/
 .DS_Store
 Thumbs.db

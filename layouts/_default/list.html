@@ -1,25 +1,37 @@
 {{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
 <section class="article-head">
   <div class="kicker">архив<span class="sep">·</span>все рецензии</div>
   <h1 class="article-title">Рецензии</h1>
-  <div class="article-meta"><span class="am-item">{{ (site.RegularPages | len) }} материалов</span></div>
+  <div class="article-meta"><span class="am-item">{{ len $posts }} материалов</span></div>
 </section>
+
 <div class="grid-wrap" style="padding-top:6vh">
   <div class="grid">
-    {{ range site.RegularPages }}
-    <article class="card">
-      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
-      <div class="card-body">
-        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
-        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
-        <div class="card-meta">
-          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
-          <span>№ {{ .Params.num }}</span>
+    {{ range $posts }}
+      {{ $page := . }}
+      {{ $poster := "" }}
+      {{ with .Params.poster }}
+        {{ with $page.Resources.GetMatch . }}{{ $poster = .RelPermalink }}{{ else }}{{ $poster = relURL . }}{{ end }}
+      {{ end }}
+      {{ $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+            (.Params.c1 | default "#2f3d4d") (.Params.c2 | default "#1b232e")
+            (.Params.glow | default "rgba(240,163,184,0.35)") }}
+      {{ with $poster }}{{ $style = printf "%s--poster:url('%s');" $style . }}{{ end }}
+      <article class="card">
+        <a class="card-visual{{ with $poster }} has-poster{{ end }}"
+           href="{{ .RelPermalink }}" aria-label="{{ .Title }}" style="{{ $style | safeCSS }}"></a>
+        <div class="card-body">
+          {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+          <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+          {{ with .Params.excerpt }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 140 }}</p>{{ end }}
+          <div class="card-meta">
+            <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
+            <span>{{ with .Params.num }}№ {{ . }}{{ end }}</span>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
     {{ end }}
   </div>
 </div>
-{{ end }} 
+{{ end }}

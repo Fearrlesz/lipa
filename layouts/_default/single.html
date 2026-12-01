@@ -1,25 +1,104 @@
-{{ define "main" }}
-<section class="article-head">
-  <div class="kicker">архив<span class="sep">·</span>все рецензии</div>
-  <h1 class="article-title">Рецензии</h1>
-  <div class="article-meta"><span class="am-item">{{ (site.RegularPages | len) }} материалов</span></div>
-</section>
-<div class="grid-wrap" style="padding-top:6vh">
-  <div class="grid">
-    {{ range site.RegularPages }}
-    <article class="card">
-      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
-      <div class="card-body">
-        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
-        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
-        <div class="card-meta">
-          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
-          <span>№ {{ .Params.num }}</span>
-        </div>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} — рецензия · ЛИПА</title>
+  <meta name="description" content="{{ .Description | default (.Summary | plainify) }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{- /* ── постер: берём из шапки poster: ; сначала пробуем как ресурс страницы, иначе как путь в static/ ── */ -}}
+  {{- $poster := "" -}}
+  {{- with .Params.poster -}}
+    {{- with $.Resources.GetMatch . -}}
+      {{- $poster = .RelPermalink -}}
+    {{- else -}}
+      {{- $poster = relURL . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $poster -}}
+    <link rel="preload" as="image" href="{{ . }}">
+    <meta property="og:image" content="{{ . | absURL }}">
+  {{- end -}}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">ЛИПА</a>
+    <div class="topbar-right">
+      <span class="issue">{{ site.Params.issue }}</span>
+      <nav class="nav">
+        <a href="{{ site.Home.RelPermalink }}">Главная</a>
+        <a href="{{ "posts/" | relLangURL }}">Все статьи</a>
+      </nav>
+    </div>
+  </header>
+
+  <article>
+    <header class="article-head">
+      <div class="kicker">
+        рецензия<span class="sep">/</span>{{ .Params.tag | default "кино" }}<span class="sep">/</span>дневник зрителя
       </div>
-    </article>
-    {{ end }}
-  </div>
-</div>
-{{ end }} 
+      <h1 class="article-title">{{ .Title }}</h1>
+      <div class="article-meta">
+        <span class="am-item">{{ .Params.director | default "режиссёр не указан" }}</span>
+        {{ with .Params.place }}<span class="am-item">{{ . }}</span>{{ end }}
+        {{ with .Params.format }}<span class="am-item">{{ . }}</span>{{ end }}
+        <span class="am-item">№ {{ .Params.num | default "—" }}</span>
+        <span class="am-item">{{ .Date.Format "2006" }}</span>
+      </div>
+    </header>
+
+    {{- /* ── визуальная плашка: градиент + постер, если задан ── */ -}}
+    {{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+          (.Params.c1 | default "#26343f")
+          (.Params.c2 | default "#151c25")
+          (.Params.glow | default "rgba(240,163,184,0.32)") -}}
+    {{- with $poster -}}
+      {{- $style = printf "%s--poster:url('%s');" $style . -}}
+    {{- end -}}
+    <section class="river-band{{ with $poster }} has-poster{{ end }}" style="{{ $style | safeCSS }}">
+      <div class="num">{{ .Params.num | default "01" }}</div>
+      <div class="band-note">{{ .Params.band_note | default site.Params.tagline | safeHTML }}</div>
+    </section>
+
+    <main class="article-body">
+      {{ .Content }}
+    </main>
+
+    {{- /* ── тизер следующего фильма: из шапки или из соседней статьи ── */ -}}
+    {{- $nextTitle := .Params.next_title -}}
+    {{- $nextLink := .Params.next_link -}}
+    {{- $nextMeta := .Params.next_meta -}}
+    {{- with .NextInSection -}}
+      {{- if not $nextTitle -}}
+        {{- $nextTitle = .Title -}}
+        {{- $nextLink = .RelPermalink -}}
+        {{- $nextMeta = .Params.director | default "" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $nextTitle }}
+    <section class="next-film">
+      <div class="next-inner">
+        <div>
+          <div class="next-kicker">следующий фильм</div>
+          <h3 class="next-title">{{ with $nextLink }}<a href="{{ . }}">{{ $nextTitle }}</a>{{ else }}{{ $nextTitle }}{{ end }}</h3>
+        </div>
+        {{ with $nextMeta }}<div class="next-meta">{{ . }}</div>{{ end }}
+      </div>
+    </section>
+    {{- end }}
+  </article>
+
+  <footer class="footer">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">ЛИПА</a>
+    <p>{{ site.Params.tagline }}</p>
+  </footer>
+
+</body>
+</html>
