@@ -1,20 +1,31 @@
-+++
-title = '{{ replace .File.ContentBaseName "-" " " | title }}'
-date = '{{ .Date }}'
-draft = true
-director = ''
-city = ''
-num = '01'
-poster = 'images/poster.jpg'
-c1 = '#26343f'
-c2 = '#151c25'
-glow = 'rgba(240,163,184,0.32)'
-+++
+title: "{{ replace .Name "-" " " | title }}"
+date: {{ .Date }}
+draft: true
+description: ""
 
-{{< chapter num="01" word="слово" style="grad" caption="подпись" >}}
-Текст главы.
+director: ""
+place: ""
+format: ""
+num: ""
+tag: "кино"
+
+c1: "#2f3d4d"
+c2: "#1b232e"
+glow: "rgba(240,163,184,0.35)"
+band_note: ""
+
+excerpt: ""
+next_title: ""
+next_meta: ""
+next_link: ""
+
+{{< chapter word="" caption="" lead="true" >}}
+(лид-абзац — цепляющий вопрос или тезис)
 {{< /chapter >}}
 
-{{< score num="10" label="технический балл" >}}
+{{< chapter word="" caption="" >}}
+(текст главы; врезка — строка, начинающаяся с «> »; оценка — {{< score num="" label="" >}})
+{{< /chapter >}}
 
-{{< verdict num="8" label="вайб" text="финальная формулировка" >}}
+{{< chapter word="" caption="" >}}
+{{< verdict num="" label="" text="" >}}
