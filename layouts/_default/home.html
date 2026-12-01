@@ -20,18 +20,21 @@
 <div class="grid-wrap">
   <div class="grid">
     {{ range site.RegularPages }}
-    <article class="card">
-      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
-      <div class="card-body">
-        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
-        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
-        <div class="card-meta">
-          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
-          <span>№ {{ .Params.num }}</span>
+      {{ $poster := "" }}
+      {{ with .Params.poster }}{{ $poster = printf "--poster:url('%s');" (. | relURL) }}{{ end }}
+      {{ $style := printf "--c1:%s;--c2:%s;--glow:%s;%s" (.Params.c1 | default "#2f3d4d") (.Params.c2 | default "#1b232e") (.Params.glow | default "rgba(240,163,184,0.35)") $poster }}
+      <article class="card">
+        <div class="card-visual" style="{{ $style | safeHTML }}"></div>
+        <div class="card-body">
+          {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+          <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+          {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
+          <div class="card-meta">
+            <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
+            <span>№ {{ .Params.num }}</span>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
     {{ end }}
   </div>
 </div>
