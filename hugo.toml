@@ -1,8 +1,8 @@
-baseURL = "https://example.github.io/lipa-hugo/"
-locale = "ru"
+baseURL = "https://fearrlesz.github.io/lipa/"
+languageCode = "ru"
 title = "ЛИПА — журнал о внутреннем шторме"
-
 # статьи лежат в content/posts/
+
 [pagination]
 pagerSize = 12
 
@@ -17,6 +17,7 @@ posts = "/:slug/"
 [markup.goldmark]
 [markup.goldmark.renderer]
 unsafe = true
+
 [markup.highlight]
 noClasses = false
 

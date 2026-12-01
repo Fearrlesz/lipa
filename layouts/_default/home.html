@@ -1,38 +1,86 @@
-{{ define "main" }}
-<section class="hero">
-  <div class="hero-mark">журнал</div>
-  <h1 class="hero-title"><span>Л</span><span>И</span><span>П</span><span>А</span></h1>
-  <p class="hero-sub">{{ site.Params.tagline }}</p>
-  <div class="hero-meta">
-    <span>о тихом</span><span>·</span>
-    <span>о странном</span><span>·</span>
-    <span>о своём</span>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Site.Params.tagline }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
 
-<section class="section-head">
-  <div class="section-head-inner">
-    <h3>свежее</h3>
-    <span>{{ (site.RegularPages | len) }} материалов</span>
-  </div>
-</section>
+  <header class="topbar">
+    <a class="brand" href="{{ "/" | relURL }}">ЛИПА</a>
+    <div class="topbar-right">
+      <span class="issue">{{ .Site.Params.issue }}</span>
+      <nav class="nav">
+        <a href="{{ "/" | relURL }}">Главная</a>
+        <a href="{{ "/posts/" | relURL }}">Все статьи</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="grid-wrap">
-  <div class="grid">
-    {{ range site.RegularPages }}
-    <article class="card">
-      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
-      <div class="card-body">
-        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
-        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
-        <div class="card-meta">
-          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
-          <span>№ {{ .Params.num }}</span>
-        </div>
-      </div>
-    </article>
-    {{ end }}
+  <section class="hero">
+    <div class="hero-mark">{{ .Site.Params.issue }} · журнал о кино</div>
+    <h1 class="hero-title"><span>ЛИ</span><span>ПА</span></h1>
+    <p class="hero-sub">{{ .Site.Params.tagline }}</p>
+    <div class="hero-meta">
+      <span>рецензии</span>
+      <span>города</span>
+      <span>внутренний шторм</span>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div class="section-head-inner">
+      <h3>Свежий выпуск</h3>
+      <span>{{ len (where .Site.RegularPages "Section" "posts") }} материал(а)</span>
+    </div>
   </div>
-</div>
-{{ end }}
+
+  <div class="grid-wrap">
+    <div class="grid">
+      {{- range where .Site.RegularPages "Section" "posts" }}
+        {{- $page := . -}}
+        {{- $poster := "" -}}
+        {{- with .Params.poster -}}
+          {{- with $page.Resources.GetMatch . -}}
+            {{- $poster = .RelPermalink -}}
+          {{- else -}}
+            {{- $poster = relURL . -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+              (.Params.c1 | default "#2f3d4d")
+              (.Params.c2 | default "#1b232e")
+              (.Params.glow | default "rgba(240,163,184,0.3)") -}}
+        {{- with $poster -}}{{- $style = printf "%s--poster:url('%s');" $style . -}}{{- end -}}
+        <article class="card">
+          <a class="card-visual{{ with $poster }} has-poster{{ end }}"
+             href="{{ .RelPermalink }}" aria-label="{{ .Title }}"
+             style="{{ $style | safeCSS }}"></a>
+          <div class="card-body">
+            {{ with .Params.city }}<span class="tag">{{ . }}</span>{{ end }}
+            <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+            <p>{{ .Summary | plainify | truncate 140 }}</p>
+            <div class="card-meta">
+              <span>{{ .Params.director | default "—" }}</span>
+              <span>{{ .Params.num | default "" }}</span>
+            </div>
+          </div>
+        </article>
+      {{- end }}
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a class="brand" href="{{ "/" | relURL }}">ЛИПА</a>
+    <p>{{ .Site.Params.tagline }}</p>
+  </footer>
+
+</body>
+</html>
