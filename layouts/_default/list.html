@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="article-head">
+  <div class="kicker">архив<span class="sep">·</span>все рецензии</div>
+  <h1 class="article-title">Рецензии</h1>
+  <div class="article-meta"><span class="am-item">{{ (site.RegularPages | len) }} материалов</span></div>
+</section>
+<div class="grid-wrap" style="padding-top:6vh">
+  <div class="grid">
+    {{ range site.RegularPages }}
+    <article class="card">
+      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
+      <div class="card-body">
+        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
+        <div class="card-meta">
+          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
+          <span>№ {{ .Params.num }}</span>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

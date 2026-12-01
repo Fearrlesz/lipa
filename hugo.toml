@@ -1,0 +1,24 @@
+baseURL = "https://example.github.io/lipa-hugo/"
+locale = "ru"
+title = "ЛИПА — журнал о внутреннем шторме"
+
+# статьи лежат в content/posts/
+[pagination]
+pagerSize = 12
+
+[params]
+issue = "№ 01 · осень"
+tagline = "внутренний шторм, принявший приятную форму"
+
+[permalinks]
+posts = "/:slug/"
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true
+[markup.highlight]
+noClasses = false
+
+[outputs]
+home = ["HTML", "RSS"]

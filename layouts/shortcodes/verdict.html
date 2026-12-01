@@ -1,0 +1,8 @@
+{{/* Финальный вердикт: num="8" label="вайб" text="..." */}}
+<div class="verdict">
+  <span class="score-num">{{ .Get "num" }}<small>/10</small></span>
+  <div class="verdict-text">
+    <b>{{ .Get "label" }}</b>
+    {{ .Get "text" | safeHTML }}
+  </div>
+</div>

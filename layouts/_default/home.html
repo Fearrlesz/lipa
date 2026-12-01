@@ -1,0 +1,38 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-mark">журнал</div>
+  <h1 class="hero-title"><span>Л</span><span>И</span><span>П</span><span>А</span></h1>
+  <p class="hero-sub">{{ site.Params.tagline }}</p>
+  <div class="hero-meta">
+    <span>о тихом</span><span>·</span>
+    <span>о странном</span><span>·</span>
+    <span>о своём</span>
+  </div>
+</section>
+
+<section class="section-head">
+  <div class="section-head-inner">
+    <h3>свежее</h3>
+    <span>{{ (site.RegularPages | len) }} материалов</span>
+  </div>
+</section>
+
+<div class="grid-wrap">
+  <div class="grid">
+    {{ range site.RegularPages }}
+    <article class="card">
+      <div class="card-visual" style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.35)" }}"></div>
+      <div class="card-body">
+        {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+        <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
+        <div class="card-meta">
+          <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
+          <span>№ {{ .Params.num }}</span>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

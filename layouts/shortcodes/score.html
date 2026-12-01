@@ -1,0 +1,5 @@
+{{/* Оценка: num="10" label="..." */}}
+<div class="score-row">
+  <span class="score-num">{{ .Get "num" }}<small>/10</small></span>
+  <span class="score-label">{{ .Get "label" | safeHTML }}</span>
+</div>

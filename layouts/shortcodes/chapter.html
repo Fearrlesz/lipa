@@ -1,0 +1,26 @@
+{{/* Глава рецензии: слово-оглавление слева + текст справа.
+     Параметры: word (обяз.), caption, style (grad|outline|script|broken|caps; по умолчанию — автоцикл), lead="true" для лид-абзаца.
+     Для style="broken" слово пишется через дефис: word="не-до-жа-то" */}}
+{{ $style := .Get "style" }}
+{{ $n := 0 }}
+{{ if $style }}
+  {{ $n = add 1 (.Page.Scratch.Get "chCount" | default 0 | int) }}
+  {{ .Page.Scratch.Set "chCount" $n }}
+{{ else }}
+  {{ $n = add 1 (.Page.Scratch.Get "chCount" | default 0 | int) }}
+  {{ .Page.Scratch.Set "chCount" $n }}
+  {{ $styles := slice "grad" "outline" "script" "broken" "caps" }}
+  {{ $style = index $styles (mod (sub $n 1) 5) }}
+{{ end }}
+<section class="chapter">
+  <div class="ch-word">
+    <span class="ch-num"><b>{{ printf "%02d" $n }}</b></span>
+    {{ if eq $style "broken" }}
+      <span class="dw-broken">{{ range split (.Get "word") "-" }}<span>{{ . }}</span>{{ end }}</span>
+    {{ else }}
+      <span class="dw-{{ $style }}">{{ .Get "word" }}</span>
+    {{ end }}
+    {{ with .Get "caption" }}<span class="ch-caption">{{ . | safeHTML }}</span>{{ end }}
+  </div>
+  <div class="ch-body prose{{ with .Get "lead" }} ch-lead{{ end }}">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</section>
