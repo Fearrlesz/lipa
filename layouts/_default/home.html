@@ -45,20 +45,24 @@
   <div class="grid-wrap">
     <div class="grid">
       {{- range where .Site.RegularPages "Section" "posts" }}
+        {{- $page := . -}}
         {{- $poster := "" -}}
         {{- with .Params.poster -}}
-          {{- $res := $.Resources.GetMatch . -}}
-          {{- if $res -}}
-            {{- $poster = $res.RelPermalink -}}
+          {{- with $page.Resources.GetMatch . -}}
+            {{- $poster = .RelPermalink -}}
           {{- else -}}
             {{- $poster = relURL . -}}
           {{- end -}}
         {{- end -}}
+        {{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+              (.Params.c1 | default "#2f3d4d")
+              (.Params.c2 | default "#1b232e")
+              (.Params.glow | default "rgba(240,163,184,0.3)") -}}
+        {{- with $poster -}}{{- $style = printf "%s--poster:url('%s');" $style . -}}{{- end -}}
         <article class="card">
           <a class="card-visual{{ with $poster }} has-poster{{ end }}"
-             href="{{ .RelPermalink }}"
-             aria-label="{{ .Title }}"
-             style="--c1:{{ .Params.c1 | default "#2f3d4d" }};--c2:{{ .Params.c2 | default "#1b232e" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.3)" }};{{ with $poster }}--poster:url('{{ . }}');{{ end }}"></a>
+             href="{{ .RelPermalink }}" aria-label="{{ .Title }}"
+             style="{{ $style | safeCSS }}"></a>
           <div class="card-body">
             {{ with .Params.city }}<span class="tag">{{ . }}</span>{{ end }}
             <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
