@@ -147,7 +147,10 @@ body::before {
   background:
     radial-gradient(circle at 74% 26%, var(--glow, rgba(240,163,184,0.32)), transparent 55%),
     radial-gradient(circle at 16% 84%, rgba(143, 160, 179, 0.44), transparent 60%),
-    linear-gradient(155deg, var(--c1, #26343f), var(--c2, #151c25) 70%);
+    linear-gradient(155deg, rgba(38, 52, 63, 0.80), rgba(21, 28, 37, 0.90) 70%),
+    var(--poster, linear-gradient(155deg, var(--c1, #26343f), var(--c2, #151c25) 70%));
+  background-size: cover;
+  background-position: center;
   overflow: hidden;
 }
 .river-band::before {
