@@ -12,6 +12,11 @@ format: "16 мм"
 num: "08"
 tag: "кино"
 
+
+# ── постер ──
+poster: "/posters/tayna-reki-suchzou.jpg"
+
+
 # ── цвета визуальной плашки ──
 c1: "#26343f"
 c2: "#151c25"
