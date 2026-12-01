@@ -11,7 +11,13 @@
   </div>
 </section>
 
-<div class="river-band" style="--c1:{{ .Params.c1 | default "#26343f" }};--c2:{{ .Params.c2 | default "#151c25" }};--glow:{{ .Params.glow | default "rgba(240,163,184,0.32)" }};--poster:url('{{ .Params.poster | default "" }}')">
+{{ $poster := "" }}
+{{ with .Params.poster }}{{ $poster = printf "--poster:url('%s');" (. | relURL) }}{{ end }}
+{{ $style := printf "--c1:%s;--c2:%s;--glow:%s;%s" (.Params.c1 | default "#26343f") (.Params.c2 | default "#151c25") (.Params.glow | default "rgba(240,163,184,0.32)") $poster }}
+<div class="river-band" style="{{ $style | safeHTML }}">
+  <span class="num">{{ .Params.num }}</span>
+  {{ with .Params.band_note }}<span class="band-note">{{ . | safeHTML }}</span>{{ end }}
+</div>
   <span class="num">{{ .Params.num }}</span>
   {{ with .Params.band_note }}<span class="band-note">{{ . | safeHTML }}</span>{{ end }}
 </div>
