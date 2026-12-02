@@ -1,0 +1,23 @@
+<header class="topbar">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">ЛИПА</a>
+
+  <div class="topbar-right">
+    <span class="issue">{{ site.Params.issue }}</span>
+
+    <nav class="nav" id="site-nav" aria-label="Основная навигация" data-nav>
+      <a href="{{ site.Home.RelPermalink }}">Главная</a>
+      <a href="{{ "posts/" | relLangURL }}">Архив</a>
+      {{ with site.GetPage "/issues" }}
+        <a href="{{ .RelPermalink }}">Выпуски</a>
+      {{ end }}
+      <a href="{{ "about/" | relLangURL }}">О журнале</a>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="sr-only">Открыть меню</span>
+    </button>
+  </div>
+</header>

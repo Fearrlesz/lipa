@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $issues := (site.GetPage "/issues").Sections -}}
+
+<section class="article-head">
+  <div class="kicker">архив<span class="sep">·</span>сезонные выпуски</div>
+  <h1 class="article-title">Выпуски</h1>
+  <div class="article-meta"><span class="am-item">сезонные сборники</span></div>
+  <p class="issue-schedule">Новые выпуски собираются 1 и 15 числа каждого месяца.</p>
+</section>
+
+<div class="grid-wrap">
+  <div class="grid grid--issues">
+    {{ range $issues }}
+      {{- $issue := . -}}
+      {{- $cover := "" -}}
+      {{- with .Params.cover -}}
+        {{- with $issue.Resources.GetMatch . -}}
+          {{- $cover = .RelPermalink -}}
+        {{- else -}}
+          {{- $cover = relURL . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $count := len (where site.RegularPages "Params.issue" .Params.season) -}}
+
+      <article class="issue-card">
+        <a class="issue-card-visual{{ with $cover }} has-cover{{ end }}" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+          {{ with $cover }}<img src="{{ . }}" alt="Обложка выпуска «{{ $issue.Title }}»" loading="lazy">{{ end }}
+        </a>
+        <div class="issue-card-body">
+          <div class="issue-card-kicker">{{ if eq .Params.assembled true }}сезонный выпуск{{ else }}выпуск собирается{{ end }}</div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          <div class="issue-card-meta">
+            <span>{{ $count }} {{ partial "plural.html" $count }}</span>
+            <span>{{ .Date.Format "2006" }}</span>
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

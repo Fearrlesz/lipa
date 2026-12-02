@@ -1,0 +1,22 @@
+{{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+      (.c1 | default "#1f2a33")
+      (.c2 | default "#10161d")
+      (.glow | default "rgba(143,160,179,0.35)") -}}
+
+<article class="card card--upcoming">
+  <div class="card-visual card-visual--upcoming" style="{{ $style | safeCSS }}">
+    <span class="card-mark">{{ .mark | default "…" }}</span>
+    <span class="badge-soon">скоро</span>
+  </div>
+  <div class="card-body">
+    <div class="card-topline">
+      <span class="tag">{{ .tag | default "анонс" }}</span>
+    </div>
+    <h4>{{ .title }}</h4>
+    <p>{{ .excerpt }}</p>
+    <div class="card-meta">
+      <span>{{ .note | default "готовится" }}</span>
+      <span>анонс</span>
+    </div>
+  </div>
+</article>

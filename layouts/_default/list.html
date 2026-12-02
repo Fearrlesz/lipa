@@ -1,37 +1,46 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $posts := partial "standalone-posts.html" . -}}
+{{- $posts = sort $posts "Date" "desc" -}}
+{{- $tags := slice -}}
+{{- range $posts -}}
+  {{- with .Params.tag -}}{{- $tags = $tags | append . -}}{{- end -}}
+{{- end -}}
+{{- $tags = $tags | uniq -}}
+
 <section class="article-head">
-  <div class="kicker">архив<span class="sep">·</span>все рецензии</div>
-  <h1 class="article-title">Рецензии</h1>
-  <div class="article-meta"><span class="am-item">{{ len $posts }} материалов</span></div>
+  <div class="kicker">каталог<span class="sep">·</span>тексты вне выпусков</div>
+  <h1 class="article-title">Архив</h1>
+  <div class="article-meta"><span class="am-item">{{ len $posts }} {{ partial "plural.html" (len $posts) }}</span></div>
 </section>
 
-<div class="grid-wrap" style="padding-top:6vh">
-  <div class="grid">
-    {{ range $posts }}
-      {{ $page := . }}
-      {{ $poster := "" }}
-      {{ with .Params.poster }}
-        {{ with $page.Resources.GetMatch . }}{{ $poster = .RelPermalink }}{{ else }}{{ $poster = relURL . }}{{ end }}
+{{ if $posts }}
+  <div class="archive-tools" data-archive>
+    <label class="archive-search">
+      <span class="sr-only">Поиск по архиву</span>
+      <input type="search" placeholder="Поиск по архиву" data-archive-search>
+    </label>
+    <div class="filter-chips" role="group" aria-label="Фильтр по темам">
+      <button class="filter-chip is-active" type="button" data-filter="all">Все</button>
+      {{ range $tags }}
+        <button class="filter-chip" type="button" data-filter="{{ . }}">{{ . }}</button>
       {{ end }}
-      {{ $style := printf "--c1:%s;--c2:%s;--glow:%s;"
-            (.Params.c1 | default "#2f3d4d") (.Params.c2 | default "#1b232e")
-            (.Params.glow | default "rgba(240,163,184,0.35)") }}
-      {{ with $poster }}{{ $style = printf "%s--poster:url('%s');" $style . }}{{ end }}
-      <article class="card">
-        <a class="card-visual{{ with $poster }} has-poster{{ end }}"
-           href="{{ .RelPermalink }}" aria-label="{{ .Title }}" style="{{ $style | safeCSS }}"></a>
-        <div class="card-body">
-          {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
-          <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
-          {{ with .Params.excerpt }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 140 }}</p>{{ end }}
-          <div class="card-meta">
-            <span>{{ with .Params.director }}{{ . }}{{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}</span>
-            <span>{{ with .Params.num }}№ {{ . }}{{ end }}</span>
-          </div>
-        </div>
-      </article>
-    {{ end }}
+    </div>
   </div>
-</div>
+
+  <div class="grid-wrap archive-grid-wrap">
+    <div class="grid grid--archive" data-archive-grid>
+      {{ range $posts }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    <p class="archive-empty" data-archive-empty hidden>Ничего не найдено. Попробуй другой запрос.</p>
+  </div>
+{{ else }}
+  <div class="grid-wrap">
+    <div class="archive-empty-state">
+      <p class="archive-empty">Пока в архиве нет отдельных текстов: всё, что вошло в номер, читается в выпусках.</p>
+      {{ with site.GetPage "/issues" }}
+        <a class="button-link" href="{{ .RelPermalink }}">К выпускам</a>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}
 {{ end }}

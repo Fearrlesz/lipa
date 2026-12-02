@@ -5,9 +5,14 @@ draft: true
 description: ""
 
 # ── мета-строка под заголовком ──
+kicker: "рецензия"
+kicker_tail: "дневник зрителя"
 director: ""
 place: ""
 format: ""
+byline: ""
+meta_1: ""
+meta_2: ""
 num: ""
 tag: "кино"
 
@@ -21,10 +26,15 @@ band_note: ""
 # ── карточка на главной ──
 excerpt: ""
 
-# ── тизер «следующий фильм» ──
+# ── тизер следующего материала ──
 next_title: ""
 next_meta: ""
 next_link: ""
+next_label: "следующий фильм"
+
+# ── сезонный выпуск ──
+issue: ""
+issue_order: 0
 ---
 
 {{< chapter word="слово" caption="подпись" lead="true" >}}

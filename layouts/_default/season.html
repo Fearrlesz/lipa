@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $season := .Params.season -}}
+{{- $articles := where site.RegularPages "Params.issue" $season -}}
+{{- $articles = sort $articles "Params.issue_order" "asc" -}}
+
+{{- $cover := "" -}}
+{{- with .Params.cover -}}
+  {{- with $.Resources.GetMatch . -}}
+    {{- $cover = .RelPermalink -}}
+  {{- else -}}
+    {{- $cover = relURL . -}}
+  {{- end -}}
+{{- end -}}
+
+<header class="issue-cover">
+  {{ with $cover }}
+    <img class="issue-cover-img" src="{{ . }}" alt="Обложка выпуска «{{ $.Title }}»">
+  {{ end }}
+  <div class="issue-cover-inner">
+    <div class="issue-kicker">{{ if eq .Params.assembled true }}сезонный выпуск{{ else }}выпуск собирается{{ end }}</div>
+    <h1 class="issue-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="issue-sub">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="issue-intro prose">{{ . }}</div>{{ end }}
+  </div>
+</header>
+
+<nav class="issue-toc" aria-label="Содержание выпуска">
+  <div class="issue-toc-head">
+    <span>содержание</span>
+    <span>{{ len $articles }} {{ partial "plural.html" (len $articles) }}</span>
+  </div>
+  {{ range $i, $p := $articles }}
+    <a href="#article-{{ $i }}">
+      <span class="issue-toc-num">{{ printf "%02d" (add $i 1) }}</span>
+      <span class="issue-toc-title">{{ $p.Title }}</span>
+      {{ with $p.Params.tag }}<span class="issue-toc-tag">{{ . }}</span>{{ end }}
+    </a>
+  {{ end }}
+</nav>
+
+{{ range $i, $p := $articles }}
+<article class="issue-article" id="article-{{ $i }}">
+  <header class="issue-article-head">
+    <div class="issue-article-num">{{ printf "%02d" (add $i 1) }}</div>
+    <div class="issue-article-heading">
+      <div class="issue-article-kicker">
+        {{ $p.Params.kicker | default "материал" }}{{ with $p.Params.tag }} · {{ . }}{{ end }}
+      </div>
+      <h2 class="issue-article-title">{{ $p.Title }}</h2>
+      <div class="issue-article-meta">
+        {{ with $p.Params.byline }}{{ . }}
+        {{ else }}{{ with $p.Params.director }}{{ . }}
+        {{ else }}{{ $p.Date.Format "02.01.2006" }}{{ end }}{{ end }}
+        {{ with $p.Params.num }} · № {{ . }}{{ end }}
+      </div>
+    </div>
+    <a class="issue-article-link" href="{{ $p.RelPermalink }}">отдельно →</a>
+  </header>
+  <div class="issue-article-body">{{ $p.Content }}</div>
+</article>
+{{ end }}
+{{ end }}

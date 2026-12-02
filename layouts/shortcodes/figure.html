@@ -1,0 +1,20 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $url := "" -}}
+
+{{- with .Page.Resources.GetMatch $src -}}
+  {{- $url = .RelPermalink -}}
+{{- else -}}
+  {{- with resources.Get $src -}}
+    {{- $url = .RelPermalink -}}
+  {{- else -}}
+    {{- $url = relURL (strings.TrimPrefix "/" $src) -}}
+  {{- end -}}
+{{- end -}}
+
+<figure class="prose-figure {{ $class }}">
+  <img src="{{ $url }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

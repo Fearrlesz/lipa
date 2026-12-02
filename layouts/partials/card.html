@@ -1,0 +1,42 @@
+{{- $page := . -}}
+{{- $poster := "" -}}
+{{- with .Params.poster -}}
+  {{- with $page.Resources.GetMatch . -}}
+    {{- $poster = .RelPermalink -}}
+  {{- else -}}
+    {{- $poster = relURL . -}}
+  {{- end -}}
+{{- end -}}
+{{- $style := printf "--c1:%s;--c2:%s;--glow:%s;"
+      (.Params.c1 | default "#2f3d4d")
+      (.Params.c2 | default "#1b232e")
+      (.Params.glow | default "rgba(240,163,184,0.3)") -}}
+{{- with $poster -}}{{- $style = printf "%s--poster:url('%s');" $style . -}}{{- end -}}
+
+<article class="card"
+         data-article
+         data-tag="{{ .Params.tag }}"
+         data-search="{{ .Title }} {{ .Params.excerpt }} {{ .Params.tag }}">
+  <a class="card-visual{{ with $poster }} has-poster{{ end }}"
+     href="{{ .RelPermalink }}"
+     aria-label="{{ .Title }}"
+     style="{{ $style | safeCSS }}">
+    {{ if .Params.coming_soon }}<span class="badge-soon">скоро</span>{{ end }}
+  </a>
+  <div class="card-body">
+    <div class="card-topline">
+      {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+      {{ if .Params.coming_soon }}<span class="badge-soon badge-soon--inline">скоро</span>{{ end }}
+    </div>
+    <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+    {{ with .Params.excerpt }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 140 }}</p>{{ end }}
+    <div class="card-meta">
+      <span>
+        {{ with .Params.byline }}{{ . }}
+        {{ else }}{{ with .Params.director }}{{ . }}
+        {{ else }}{{ .Date.Format "02.01.2006" }}{{ end }}{{ end }}
+      </span>
+      <span>{{ with .Params.num }}№ {{ . }}{{ end }}</span>
+    </div>
+  </div>
+</article>

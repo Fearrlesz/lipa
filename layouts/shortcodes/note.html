@@ -1,0 +1,9 @@
+{{- $title := .Get "title" | default "К сведению" -}}
+{{- $class := .Get "class" | default "" -}}
+
+<aside class="note {{ $class }}">
+  <div class="note-title">{{ $title }}</div>
+  <div class="note-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</aside>

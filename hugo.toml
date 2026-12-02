@@ -11,6 +11,7 @@ pagerSize = 12
 [params]
 issue = "№ 01 · осень"
 tagline = "внутренний шторм, принявший приятную форму"
+current_issue = "/issues/2026-osen"
 
 [permalinks]
 posts = "/:slug/"

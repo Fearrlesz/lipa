@@ -1,0 +1,20 @@
+{{- /*
+  Возвращает посты, которые ещё не стали частью собранного выпуска.
+  Пока у выпуска assembled: false, его статьи остаются обычными постами
+  и видны на главной и в архиве. Когда выпуск собран (assembled: true),
+  статьи читаются только внутри выпуска.
+*/ -}}
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $isStandalone := true -}}
+  {{- with .Params.issue -}}
+    {{- $issuePage := site.GetPage (printf "/issues/%s" .) -}}
+    {{- if and $issuePage (eq $issuePage.Params.assembled true) -}}
+      {{- $isStandalone = false -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $isStandalone -}}
+    {{- $posts = $posts | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $posts -}}

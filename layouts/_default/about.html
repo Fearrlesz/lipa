@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="about-page">
+  <header class="article-head">
+    <div class="kicker">о журнале<span class="sep">/</span>манифест</div>
+    <h1 class="article-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="about-lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="article-body prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
