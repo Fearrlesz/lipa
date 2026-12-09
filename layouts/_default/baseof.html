@@ -3,13 +3,18 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="page-{{ .Kind }}{{ with .Type }} type-{{ . }}{{ end }}">
+<body class="page-{{ .Kind }}{{ with .Type }} type-{{ . }}{{ end }}"
+      data-base-path="{{ site.Home.RelPermalink }}"
+      data-pagefind-url="{{ "pagefind/pagefind.js" | relURL }}">
   <a class="skip-link" href="#main">К содержанию</a>
+  {{ if .IsPage }}<div class="reading-progress" data-reading-progress aria-hidden="true"></div>{{ end }}
   {{ partial "topbar.html" . }}
-  <main id="main" class="site-main">
+  <main id="main" class="site-main"{{ if .IsPage }} data-pagefind-body{{ end }}>
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ partial "search-dialog.html" . }}
+  {{ partial "shelf-dialog.html" . }}
   <script src="{{ "js/main.js" | relURL }}" defer></script>
 </body>
 </html>

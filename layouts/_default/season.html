@@ -33,7 +33,7 @@
     <a href="#article-{{ $i }}">
       <span class="issue-toc-num">{{ printf "%02d" (add $i 1) }}</span>
       <span class="issue-toc-title">{{ $p.Title }}</span>
-      {{ with $p.Params.tag }}<span class="issue-toc-tag">{{ . }}</span>{{ end }}
+      {{ with partial "primary-tag.html" $p }}<span class="issue-toc-tag">{{ . }}</span>{{ end }}
     </a>
   {{ end }}
 </nav>
@@ -44,7 +44,7 @@
     <div class="issue-article-num">{{ printf "%02d" (add $i 1) }}</div>
     <div class="issue-article-heading">
       <div class="issue-article-kicker">
-        {{ $p.Params.kicker | default "материал" }}{{ with $p.Params.tag }} · {{ . }}{{ end }}
+        {{ $p.Params.kicker | default "материал" }}{{ with partial "primary-tag.html" $p }} · {{ . }}{{ end }}
       </div>
       <h2 class="issue-article-title">{{ $p.Title }}</h2>
       <div class="issue-article-meta">

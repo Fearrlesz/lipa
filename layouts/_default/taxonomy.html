@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $posts := slice -}}
+{{- range .Pages -}}
+  {{- if partial "is-standalone.html" . -}}
+    {{- $posts = $posts | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $posts = sort $posts "Date" "desc" -}}
+
+<section class="article-head">
+  <div class="kicker">тема<span class="sep">·</span>подборка</div>
+  <h1 class="article-title">{{ .Title }}</h1>
+  <div class="article-meta">
+    <span class="am-item">{{ len $posts }} {{ partial "plural.html" (len $posts) }}</span>
+    <span class="am-item"><a class="kicker-link" href="{{ "tags/" | relLangURL }}">Все темы</a></span>
+  </div>
+</section>
+
+{{ if $posts }}
+  <div class="grid-wrap">
+    <div class="grid grid--archive">
+      {{ range $posts }}{{ partial "card.html" . }}{{ end }}
+    </div>
+  </div>
+{{ else }}
+  <div class="grid-wrap">
+    <div class="archive-empty-state">
+      <p class="archive-empty">В этой теме пока нет отдельных текстов.</p>
+      <a class="button-link" href="{{ "tags/" | relLangURL }}">Все темы</a>
+    </div>
+  </div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,18 @@
+<dialog class="panel-dialog shelf-dialog" data-shelf-dialog aria-labelledby="shelf-title">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <div class="dialog-kicker">личное</div>
+        <h2 id="shelf-title">Полка</h2>
+      </div>
+      <button class="dialog-close" type="button" data-shelf-close aria-label="Закрыть полку">×</button>
+    </header>
+
+    <p class="dialog-note">Сохраняется в этом браузере. Без аккаунта и синхронизации между устройствами.</p>
+    <ul class="shelf-list" data-shelf-list></ul>
+    <p class="shelf-empty" data-shelf-empty>Пока пусто. Нажми «На полку» в статье или на карточке.</p>
+    <div class="shelf-actions">
+      <a class="button-link" href="{{ "posts/" | relLangURL }}">В архив</a>
+    </div>
+  </div>
+</dialog>

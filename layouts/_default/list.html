@@ -3,7 +3,11 @@
 {{- $posts = sort $posts "Date" "desc" -}}
 {{- $tags := slice -}}
 {{- range $posts -}}
-  {{- with .Params.tag -}}{{- $tags = $tags | append . -}}{{- end -}}
+  {{- with .Params.tags -}}
+    {{- range . -}}{{- $tags = $tags | append . -}}{{- end -}}
+  {{- else -}}
+    {{- with .Params.tag -}}{{- $tags = $tags | append . -}}{{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- $tags = $tags | uniq -}}
 
@@ -24,6 +28,7 @@
       {{ range $tags }}
         <button class="filter-chip" type="button" data-filter="{{ . }}">{{ . }}</button>
       {{ end }}
+      <a class="archive-all-tags" href="{{ "tags/" | relLangURL }}">Все темы →</a>
     </div>
   </div>
 

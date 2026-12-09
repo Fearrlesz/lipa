@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $terms := .Data.Terms.Alphabetical -}}
+
+<section class="article-head">
+  <div class="kicker">каталог<span class="sep">·</span>темы</div>
+  <h1 class="article-title">Темы</h1>
+  <div class="article-meta">
+    <span class="am-item">{{ len $terms }} {{ partial "plural.html" (len $terms) }}</span>
+    <span class="am-item"><a class="kicker-link" href="{{ "posts/" | relLangURL }}">Весь архив</a></span>
+  </div>
+</section>
+
+<div class="grid-wrap">
+  <div class="tag-cloud">
+    {{ range $terms }}
+      <a class="tag-card" href="{{ .Page.RelPermalink }}">
+        <span class="tag-card-name">{{ .Page.LinkTitle }}</span>
+        <span class="tag-card-count">{{ .Count }}</span>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

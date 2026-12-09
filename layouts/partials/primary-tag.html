@@ -1,0 +1,10 @@
+{{- /* Первая тема страницы: поддерживает и tags-массив, и старый tag. */ -}}
+{{- $tag := .Params.tag | default "" -}}
+{{- with .Params.tags -}}
+  {{- if reflect.IsSlice . -}}
+    {{- if gt (len .) 0 -}}{{- $tag = index . 0 -}}{{- end -}}
+  {{- else -}}
+    {{- $tag = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tag -}}

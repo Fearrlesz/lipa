@@ -1,0 +1,66 @@
+{{- /*
+  Собирает OpenGraph-картинку 1200×630 из общей подложки и текста страницы.
+  Требует Hugo Extended: images.Text работает только в extended-сборке.
+*/ -}}
+{{- $page := . -}}
+{{- $base := resources.Get "images/og-base.jpg" -}}
+{{- $fontBold := resources.Get "fonts/PT_Serif-Web-Bold.ttf" -}}
+{{- $fontRegular := resources.Get "fonts/PT_Serif-Web-Regular.ttf" -}}
+
+{{- $kicker := "журнал" -}}
+{{- $title := "кино, технологии и внутренний шторм" -}}
+
+{{- if $page.IsHome -}}
+  {{- $kicker = "журнал" -}}
+  {{- $title = "кино, технологии и внутренний шторм" -}}
+{{- else if eq $page.Kind "section" -}}
+  {{- if eq $page.Section "posts" -}}
+    {{- $kicker = "каталог" -}}
+    {{- $title = "Архив" -}}
+  {{- else if eq $page.Section "issues" -}}
+    {{- $kicker = "архив" -}}
+    {{- $title = "Выпуски" -}}
+  {{- else -}}
+    {{- $title = $page.Title -}}
+  {{- end -}}
+{{- else if eq $page.Kind "term" -}}
+  {{- $kicker = "тема" -}}
+  {{- $title = $page.Title -}}
+{{- else if eq $page.Kind "taxonomy" -}}
+  {{- $kicker = "каталог" -}}
+  {{- $title = "Темы" -}}
+{{- else if eq $page.Kind "404" -}}
+  {{- $kicker = "404" -}}
+  {{- $title = "Страница не найдена" -}}
+{{- else if eq $page.Layout "about" -}}
+  {{- $kicker = "о журнале" -}}
+  {{- $title = $page.Title -}}
+{{- else if $page.IsPage -}}
+  {{- $kicker = partial "primary-tag.html" $page | default "текст" -}}
+  {{- $title = $page.Title -}}
+{{- else -}}
+  {{- $title = $page.Title -}}
+{{- end -}}
+
+{{- $kickerText := printf "ЛИПА · %s" (upper $kicker) -}}
+{{- $kickerOpts := dict
+  "color" "#f0a3b8"
+  "font" $fontRegular
+  "size" 24
+  "x" 86
+  "y" 146
+-}}
+{{- $titleOpts := dict
+  "color" "#f2ecdf"
+  "font" $fontBold
+  "linespacing" 12
+  "size" 58
+  "x" 86
+  "y" 202
+-}}
+
+{{- $img := $base -}}
+{{- $img = $img | images.Filter (images.Text $kickerText $kickerOpts) -}}
+{{- $img = $img | images.Filter (images.Text $title $titleOpts) -}}
+{{- $img = $img.Process "jpeg q88" -}}
+{{- return $img -}}

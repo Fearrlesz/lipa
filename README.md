@@ -8,11 +8,14 @@
 
 ## Что здесь
 
-- `hugo.toml` — настройки сайта (`baseURL`, выпуск, текущий сезонный выпуск)
+- `hugo.toml` — настройки сайта (`baseURL`, выпуск, текущий сезонный выпуск, темы, Telegram)
 - `layouts/` — шаблоны, партиалы и shortcode-блоки
+- `layouts/partials/og-image.html` — генерация OpenGraph-картинок 1200×630
 - `static/css/style.css` — весь CSS сайта
-- `static/js/main.js` — мобильное меню, поиск и фильтры архива
+- `static/js/main.js` — мобильное меню, поиск, фильтры архива, полка, прогресс чтения, шеринг
 - `static/images/` — постеры и картинки
+- `assets/images/og-base.jpg` — подложка для OpenGraph-картинок
+- `assets/fonts/` — шрифты PT Serif для генерации OpenGraph
 - `content/posts/` — статьи
 - `content/issues/` — сезонные выпуски
 - `content/about.md` — страница «О журнале»
@@ -35,7 +38,8 @@ hugo new content posts/moy-novyj-film.md
 - `kicker`, `kicker_tail` — надзаголовок и подпись рубрики
 - `director`, `place`, `format`, `byline` — мета-строка
 - `meta_1`, `meta_2` — дополнительные поля мета-строки (если нужны)
-- `num`, `tag` — номер материала и тема
+- `num` — номер материала
+- `tags` — темы материала, например `tags: ["кино"]`; из них строятся страницы `/tags/` и блок «По теме»
 - `poster` — путь к постеру: `images/foo.jpg` для `static/images/` или `cover.jpg` для page bundle
 - `c1`, `c2`, `glow` — цвета визуальной плашки
 - `band_note` — подпись на плашке, можно использовать `<br>`
@@ -62,6 +66,36 @@ hugo new content posts/ai-kak-zerkalo.md --kind essay
 - в теле статьи: `{{< figure src="images/foo.jpg" alt="..." caption="..." >}}`
 
 Для page bundle Hugo может делать ресайз и WebP. Для `static/` картинка отдаётся как есть.
+
+## Поиск, темы и связанные материалы
+
+- Полнотекстовый поиск — [Pagefind](https://pagefind.app/). Индексируются только обычные страницы статей (маркер `data-pagefind-body`), поэтому выпуски, архивы и списки не дублируются в выдаче.
+- Поиск собирается после Hugo отдельной командой и работает только на собранном сайте (в `hugo server` его нет).
+- Темы задаются полем `tags` в шапке статьи. Страница всех тем — `/tags/`, страница темы — `/tags/<тема>/`.
+- Блок «По теме» внизу статьи собирается через `related` в `hugo.toml`: сначала совпадение по тегам, затем свежие материалы. Если совпадений нет, блок не выводится.
+
+## Полка и прогресс чтения
+
+- Кнопка «На полке» сохраняет статью в `localStorage` браузера (ключ `lipa:shelf:v1`). Полка открывается из шапки и не требует аккаунта.
+- На странице статьи сверху показывается полоса прогресса чтения.
+- Кнопка «Поделиться» использует системный `navigator.share`, а если он недоступен — копирует ссылку в буфер обмена.
+
+## OpenGraph-картинки
+
+Картинки для соцсетей генерируются автоматически из `assets/images/og-base.jpg`: на подложку наносятся рубрика и заголовок страницы. Отдельные файлы для каждой статьи не нужны.
+
+Для генерации нужен **Hugo Extended** — `images.Text` работает только в extended-сборке. Если собрать обычным Hugo, сборка упадёт на партиале `og-image.html`.
+
+## Telegram
+
+Ссылка на канал задаётся в `hugo.toml`:
+
+```toml
+[params]
+telegram = "https://t.me/your_channel"
+```
+
+Пока параметр пустой, в подвале показывается «Telegram · скоро». Кнопка «Telegram» на странице статьи ведёт на ту же ссылку.
 
 ## Сезонный выпуск
 
@@ -99,22 +133,27 @@ issue_order: 1
 hugo server -D
 ```
 
-Открывай <http://localhost:1313/lipa/>. `-D` показывает черновики.
+Открывай <http://localhost:1313/lipa/>. `-D` показывает черновики. Поиск в `hugo server` не работает: для него нужна отдельная сборка Pagefind.
 
-Сборка в `public/`:
+Сборка в `public/` вместе с поисковым индексом:
 
 ```bash
-hugo --gc --minify
+hugo --gc --minify --cleanDestinationDir
+npx --yes pagefind@1.6.0 --site public --force-language ru
 ```
+
+Готовый сайт можно открыть любым статическим сервером, например `npx serve public`.
 
 ## Публикация
 
-Любой push в `main` запускает GitHub Actions и публикует сайт на <https://fearrlesz.github.io/lipa/>. Папку `public/` коммитить не нужно.
+Любой push в `main` запускает GitHub Actions и публикует сайт на <https://fearrlesz.github.io/lipa/>. Workflow сам собирает Hugo Extended и Pagefind, поэтому `public/` коммитить не нужно.
 
 `baseURL` в `hugo.toml` уже указывает на GitHub Pages. Если сайт переедет, поменяй его.
 
 ## Установка Hugo
 
+Нужен **Hugo Extended**: обычная сборка не умеет `images.Text`, без которого не работают OpenGraph-картинки.
+
 - Windows: `winget install Hugo.Hugo.Extended`
 - macOS: `brew install hugo`
-- Linux: `snap install hugo` или бинарник с GitHub releases
+- Linux: `snap install hugo` или бинарник с GitHub releases (выбери extended-архив)

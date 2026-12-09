@@ -1,0 +1,11 @@
+{{- $page := . -}}
+{{- with $page.GetTerms "tags" -}}
+  {{- range . -}}
+    <a class="tag" href="{{ .RelPermalink }}" data-pagefind-meta="tag">{{ .LinkTitle }}</a>
+  {{- end -}}
+{{- else -}}
+  {{- $tag := partial "primary-tag.html" $page -}}
+  {{- with $tag -}}
+    <span class="tag" data-pagefind-meta="tag">{{ . }}</span>
+  {{- end -}}
+{{- end -}}

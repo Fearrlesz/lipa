@@ -5,7 +5,10 @@
   <div class="kicker">архив<span class="sep">·</span>сезонные выпуски</div>
   <h1 class="article-title">Выпуски</h1>
   <div class="article-meta"><span class="am-item">сезонные сборники</span></div>
-  <p class="issue-schedule">Новые выпуски собираются 1 и 15 числа каждого месяца.</p>
+  <div class="issue-schedule-row">
+    <p class="issue-schedule">Новые выпуски собираются 1 и 15 числа каждого месяца.</p>
+    {{ partial "countdown.html" . }}
+  </div>
 </section>
 
 <div class="grid-wrap">

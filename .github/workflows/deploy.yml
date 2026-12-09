@@ -23,7 +23,11 @@ jobs:
         with:
           hugo-version: "0.170.1"
           extended: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: hugo --minify
+      - run: npx --yes pagefind@1.6.0 --site public --force-language ru
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

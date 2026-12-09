@@ -1,0 +1,12 @@
+{{- /*
+  true, если статья живёт как обычный пост: на главной, в архиве и в темах.
+  Статьи собранного выпуска (assembled: true) читаются только внутри выпуска.
+*/ -}}
+{{- $standalone := true -}}
+{{- with .Params.issue -}}
+  {{- $issuePage := site.GetPage (printf "/issues/%s" .) -}}
+  {{- if and $issuePage (eq $issuePage.Params.assembled true) -}}
+    {{- $standalone = false -}}
+  {{- end -}}
+{{- end -}}
+{{- return $standalone -}}

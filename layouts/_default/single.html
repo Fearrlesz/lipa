@@ -4,6 +4,9 @@
 {{- $byline := .Params.byline | default .Params.director | default "ЛИПА" -}}
 {{- $meta1 := .Params.meta_1 | default .Params.place -}}
 {{- $meta2 := .Params.meta_2 | default .Params.format -}}
+{{- $tag := partial "primary-tag.html" . | default "кино" -}}
+{{- $tagURL := "" -}}
+{{- with .GetTerms "tags" -}}{{- $tagURL = (index . 0).RelPermalink -}}{{- end -}}
 
 {{- $poster := "" -}}
 {{- with .Params.poster -}}
@@ -17,7 +20,7 @@
 <article>
   <header class="article-head">
     <div class="kicker">
-      {{ $kicker }}<span class="sep">/</span>{{ .Params.tag | default "кино" }}<span class="sep">/</span>{{ $kickerTail }}
+      {{ $kicker }}<span class="sep">/</span>{{ if $tagURL }}<a class="kicker-link" href="{{ $tagURL }}" data-pagefind-meta="tag">{{ $tag }}</a>{{ else }}<span data-pagefind-meta="tag">{{ $tag }}</span>{{ end }}<span class="sep">/</span>{{ $kickerTail }}
     </div>
     <h1 class="article-title">{{ .Title }}</h1>
     <div class="article-meta">
@@ -47,12 +50,62 @@
     {{ .Content }}
   </div>
 
+  <section class="article-actions" data-pagefind-ignore>
+    <button class="action-button" type="button" data-share data-url="{{ .Permalink }}" data-title="{{ .Title }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 14v5h14v-5"></path></svg>
+      <span>Поделиться</span>
+    </button>
+    <a class="action-button"
+       href="https://t.me/share/url?url={{ .Permalink | urlquery }}&amp;text={{ .Title | urlquery }}"
+       target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-9 18-3-7-7-3z"></path><path d="M21 3 9 14"></path></svg>
+      <span>Telegram</span>
+    </a>
+    <button class="action-button" type="button"
+            data-shelf-toggle
+            data-url="{{ .RelPermalink }}"
+            data-title="{{ .Title }}"
+            data-tag="{{ $tag }}"
+            aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>
+      <span data-shelf-label>На полку</span>
+    </button>
+    <span class="action-status" data-action-status aria-live="polite"></span>
+  </section>
+
   {{ with .Params.issue }}
     {{ with site.GetPage (printf "/issues/%s" .) }}
-      <p class="article-issue">
+      <p class="article-issue" data-pagefind-ignore>
         <a href="{{ .RelPermalink }}">Из выпуска «{{ .Title }}» →</a>
       </p>
     {{ end }}
+  {{ end }}
+
+  {{- $current := . -}}
+  {{- $related := .Site.RegularPages.Related . | first 3 -}}
+  {{- if not $related -}}
+    {{- $sameTag := slice -}}
+    {{- range site.RegularPages -}}
+      {{- $hasTag := false -}}
+      {{- with .Params.tags -}}
+        {{- if in . $tag -}}{{- $hasTag = true -}}{{- end -}}
+      {{- else -}}
+        {{- if eq (.Params.tag | default "") $tag -}}{{- $hasTag = true -}}{{- end -}}
+      {{- end -}}
+      {{- if and $hasTag (ne .Permalink $current.Permalink) -}}{{- $sameTag = $sameTag | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $related = first 3 $sameTag -}}
+  {{- end -}}
+  {{- with $related }}
+  <section class="related" data-pagefind-ignore>
+    <div class="related-head">
+      <h2>Читать дальше</h2>
+      <span>{{ len . }} {{ partial "plural.html" (len .) }}</span>
+    </div>
+    <div class="grid grid--related">
+      {{ range . }}{{ partial "card.html" . }}{{ end }}
+    </div>
+  </section>
   {{ end }}
 
   {{- $nextTitle := .Params.next_title -}}
@@ -66,7 +119,7 @@
     {{- end -}}
   {{- end -}}
   {{- with $nextTitle }}
-  <section class="next-film">
+  <section class="next-film" data-pagefind-ignore>
     <div class="next-inner">
       <div>
         <div class="next-kicker">{{ $.Params.next_label | default "следующий материал" }}</div>

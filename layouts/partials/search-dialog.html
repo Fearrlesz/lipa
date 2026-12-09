@@ -1,0 +1,20 @@
+<dialog class="panel-dialog search-dialog" data-search-dialog aria-labelledby="search-title">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <div class="dialog-kicker">поиск</div>
+        <h2 id="search-title">Найти текст</h2>
+      </div>
+      <button class="dialog-close" type="button" data-search-close aria-label="Закрыть поиск">×</button>
+    </header>
+
+    <label class="search-field">
+      <span class="sr-only">Поиск по журналу</span>
+      <input type="search" data-search-input placeholder="Фильм, режиссёр, мысль…" autocomplete="off" spellcheck="false">
+    </label>
+
+    <p class="search-status" data-search-status>Введите запрос — поиск идёт по полным текстам.</p>
+    <ol class="search-results" data-search-results></ol>
+    <p class="search-foot">Pagefind · индекс собирается при публикации</p>
+  </div>
+</dialog>

@@ -1,4 +1,7 @@
 {{- $page := . -}}
+{{- $tag := partial "primary-tag.html" . -}}
+{{- $tagList := slice -}}
+{{- with .Params.tags -}}{{- $tagList = . -}}{{- else -}}{{- with $tag -}}{{- $tagList = slice . -}}{{- end -}}{{- end -}}
 {{- $poster := "" -}}
 {{- with .Params.poster -}}
   {{- with $page.Resources.GetMatch . -}}
@@ -15,8 +18,9 @@
 
 <article class="card"
          data-article
-         data-tag="{{ .Params.tag }}"
-         data-search="{{ .Title }} {{ .Params.excerpt }} {{ .Params.tag }}">
+         data-tag="{{ $tag }}"
+         data-tags="{{ delimit $tagList "|" }}"
+         data-search="{{ .Title }} {{ .Params.excerpt }} {{ $tag }}">
   <a class="card-visual{{ with $poster }} has-poster{{ end }}"
      href="{{ .RelPermalink }}"
      aria-label="{{ .Title }}"
@@ -25,8 +29,18 @@
   </a>
   <div class="card-body">
     <div class="card-topline">
-      {{ with .Params.tag }}<span class="tag">{{ . }}</span>{{ end }}
+      {{ partial "tag-links.html" . }}
       {{ if .Params.coming_soon }}<span class="badge-soon badge-soon--inline">скоро</span>{{ end }}
+      <button class="card-save" type="button"
+              data-shelf-toggle
+              data-url="{{ .RelPermalink }}"
+              data-title="{{ .Title }}"
+              data-tag="{{ $tag }}"
+              aria-label="Сохранить «{{ .Title }}» на полку"
+              aria-pressed="false"
+              title="На полку">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"></path></svg>
+      </button>
     </div>
     <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
     {{ with .Params.excerpt }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 140 }}</p>{{ end }}

@@ -37,6 +37,7 @@
       <span class="issue-teaser-kicker">текущий выпуск · 1 и 15 числа</span>
       <strong>{{ .Title }}</strong>
       {{ with .Description }}<span class="issue-teaser-desc">{{ . }}</span>{{ end }}
+      {{ partial "countdown.html" . }}
       <span class="issue-teaser-arrow" aria-hidden="true">→</span>
     </a>
   </section>

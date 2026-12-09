@@ -15,7 +15,7 @@ byline: ""
 meta_1: ""
 meta_2: ""
 num: "01"
-tag: "кино"
+tags: ["кино"]
 
 # ── постер и цвета визуальной плашки ──
 poster: "images/tayna-reki-suchzou.jpg"

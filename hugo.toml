@@ -2,16 +2,31 @@ baseURL = "https://fearrlesz.github.io/lipa/"
 locale = "ru"
 defaultContentLanguage = "ru"
 title = "ЛИПА — журнал о внутреннем шторме"
-disableKinds = ["taxonomy", "term"]
 # статьи лежат в content/posts/
 
 [pagination]
 pagerSize = 12
 
+[taxonomies]
+  tag = "tags"
+
+[related]
+  threshold = 20
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
 [params]
 issue = "№ 01 · осень"
 tagline = "внутренний шторм, принявший приятную форму"
 current_issue = "/issues/2026-osen"
+# ссылка на Telegram-канал; пока пусто — в подвале показывается «Telegram · скоро»
+telegram = ""
 
 [permalinks]
 posts = "/:slug/"

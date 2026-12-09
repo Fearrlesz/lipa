@@ -1,4 +1,29 @@
 <footer class="footer">
-  <a class="brand" href="{{ site.Home.RelPermalink }}">ЛИПА</a>
-  <p>{{ site.Params.tagline }}</p>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">ЛИПА</a>
+      <p>{{ site.Params.tagline }}</p>
+    </div>
+
+    <div class="footer-subscribe">
+      <div class="footer-kicker">новые тексты и выпуски</div>
+      {{ with site.Params.telegram }}
+        <a class="tg-button" href="{{ . }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-9 18-3-7-7-3z"></path><path d="M21 3 9 14"></path></svg>
+          Подписаться в Telegram
+        </a>
+      {{ else }}
+        <span class="tg-button tg-button--soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-9 18-3-7-7-3z"></path><path d="M21 3 9 14"></path></svg>
+          Telegram · скоро
+        </span>
+      {{ end }}
+      <a class="footer-link" href="{{ "tags/" | relLangURL }}">Все темы →</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ now.Year }} ЛИПА</span>
+    <span>выпуски 1 и 15 числа · <a href="{{ "index.xml" | relLangURL }}">RSS</a></span>
+  </div>
 </footer>
