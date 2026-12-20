@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{ $d := hugo.Data.benchmarks }}
+<article class="lab">
+  <header class="lab-head">
+    <div>
+      <div class="lab-mark">Лаборатория ЛИПЫ　/　01　 ·　20.12.2026</div>
+      <h1>Бенчмарки <em>«Лепестка»</em></h1>
+      <p>Что изменилось, когда я дообучил Qwen2.5 на задачах сценариста? Сравниваю исходную модель и версию с LoRA на одних и тех же 20 примерах.</p>
+    </div>
+    <img src="{{ "images/leaf.svg" | relURL }}" width="150" height="150" alt="">
+  </header>
+  <div class="lab-tabs" role="group" aria-label="Метрика" hidden>
+    {{ range $d.metrics }}<button type="button" aria-controls="{{ .id }}" aria-pressed="false">{{ .label }}</button>{{ end }}
+  </div>
+  <div aria-live="polite">
+  {{ range $d.metrics }}
+    {{ $m := . }}
+    <section class="lab-chart" id="{{ .id }}">
+      <div><h2>{{ .title }}</h2><div class="lab-result">{{ .delta }}</div><p>{{ .note }}</p></div>
+      <figure>
+        {{ range $i,$v := .values }}
+        <div class="lab-series">
+          <div>{{ if eq $i 0 }}<img src="{{ "images/qwen.png" | relURL }}" alt="">Qwen2.5{{ else }}<img src="{{ "images/leaf.svg" | relURL }}" alt="">Лепесток{{ end }}
+          <span>{{ if eq $i 0 }}{{ $m.base }}{{ else }}{{ $m.model }}{{ end }}</span></div>
+          <div class="lab-track" aria-hidden="true"><i style="width:{{ $v }}%"></i>{{ with $m.target }}<b style="left:{{ . }}%"></b>{{ end }}</div>
+        </div>
+        {{ end }}
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+    </section>
+  {{ end }}
+  </div>
+  <section class="lab-tasks">
+    <div class="lab-mark">Семь задач　/　SequenceMatcher</div>
+    <h2>Где ответы стали ближе к эталону?</h2>
+    <p>Среднее лексическое сходство по каждой задаче. В трёх строках всего по одному примеру, поэтому делать выводы о качестве работы с этими задачами пока рано.</p>
+    <button type="button" class="lab-sort" hidden>Сначала наибольший прирост ↓</button>
+    <table aria-label="Лексическое сходство от нуля до единицы">
+      <thead><tr><th>Задача</th><th title="Число примеров">Примеров</th><th>Qwen2.5</th><th>Лепесток</th><th class="lab-map">0 — 1</th></tr></thead>
+      <tbody>{{ range $d.tasks }}
+        <tr><th scope="row">{{ index . 0 }}</th><td>{{ index . 1 }}</td><td>{{ index . 2 }}</td><td>{{ index . 3 }}</td>
+        <td class="lab-map"><div aria-hidden="true">{{ range first 2 (after 2 .) }}<i style="left:{{ mul (float (replace . "," ".")) 100 }}%"></i>{{ end }}</div></td></tr>
+      {{ end }}</tbody>
+    </table>
+  </section>
+  <details><summary>Как проходила проверка</summary>
+    <p>Из 150 пар «задание — ответ» 120 опираются на 39 источников, ещё 30 синтетические. На обучение ушло 130 пар. Для проверки я отложил 20 примеров из шести групп. Связанные произведения остались в одной части набора.</p>
+    <p>Qwen2.5-1.5B-Instruct, LoRA ранга 16, 18,46 млн обучаемых параметров. На RTX 3050 с 6 ГБ памяти две эпохи заняли 10 минут 44 секунды. После первой потери составили 1,4410, после второй — 1,4834. Для сравнения взял checkpoint-17.</p>
+    <p>Обе версии работали в режиме 4-bit NF4 и выбирали самый вероятный токен на каждом шаге. Лимит — 256 новых токенов. Потери и точность измерены на эталонных ответах, остальные показатели — на сгенерированных. Это внутренняя валидация на тех же примерах, по которым выбран чекпоинт.</p>
+    <p>При работе с источниками «Лепесток» всё ещё путает факты, а при редактуре пропускает знаки препинания. Рабочие тексты и веса адаптера остаются закрытыми.</p>
+    <a href="https://github.com/Fearrlesz/lipa-ai">Код и методика на GitHub ↗︎</a>
+  </details>
+  <div class="lab-download">Скачать графики
+  {{ range slice "16x9" "9x16" }}<a download href="{{ printf "images/Lepestok-Rose-%s.png" . | relURL }}">PNG · {{ replace . "x" "∶" }} ↓</a>{{ end }}
+  </div>
+</article>
+<script defer src="{{ "js/lab.js" | relURL }}"></script>
+{{ end }}

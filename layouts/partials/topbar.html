@@ -22,6 +22,7 @@
       {{ with site.GetPage "/issues" }}
         <a href="{{ .RelPermalink }}">Выпуски</a>
       {{ end }}
+      <a href="{{ "benchmarks/" | relLangURL }}"{{ if eq .Layout "benchmarks" }} aria-current="page"{{ end }}>Бенчмарки</a>
       <a href="{{ "about/" | relLangURL }}">О журнале</a>
     </nav>
 
