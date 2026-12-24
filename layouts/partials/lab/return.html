@@ -1,0 +1,5 @@
+{{ with site.GetPage "/lab" }}
+  <nav class="lab-return" aria-label="Навигация лаборатории">
+    <a href="{{ .RelPermalink }}">← Все записи лаборатории</a>
+  </nav>
+{{ end }}

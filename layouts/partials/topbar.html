@@ -22,7 +22,9 @@
       {{ with site.GetPage "/issues" }}
         <a href="{{ .RelPermalink }}">Выпуски</a>
       {{ end }}
-      <a href="{{ "benchmarks/" | relLangURL }}"{{ if eq .Layout "benchmarks" }} aria-current="page"{{ end }}>Бенчмарки</a>
+      {{ with site.GetPage "/lab" }}
+        <a href="{{ .RelPermalink }}"{{ if or (eq $.Section "lab") (eq $.Layout "benchmarks") }} aria-current="{{ if eq $.RelPermalink .RelPermalink }}page{{ else }}location{{ end }}"{{ end }}>Лаборатория</a>
+      {{ end }}
       <a href="{{ "about/" | relLangURL }}">О журнале</a>
     </nav>
 

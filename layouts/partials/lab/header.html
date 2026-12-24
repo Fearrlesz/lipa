@@ -1,0 +1,13 @@
+<header class="lab-head">
+  <div>
+    <div class="lab-mark">
+      {{ if .IsSection }}Исследовательский журнал{{ else }}
+        {{ with site.GetPage "/lab" }}<a href="{{ .RelPermalink }}">Лаборатория ЛИПЫ</a>{{ end }}
+        <span aria-hidden="true"> / </span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+      {{ end }}
+    </div>
+    <h1>{{ .Title }}</h1>
+    {{ if .IsSection }}{{ .Content }}{{ else }}<p>{{ .Description }}</p>{{ end }}
+  </div>
+  <img src="{{ "images/leaf.svg" | relURL }}" width="150" height="150" alt="">
+</header>

@@ -18,7 +18,7 @@
           Telegram · скоро
         </span>
       {{ end }}
-      <a class="footer-link" href="{{ "benchmarks/" | relLangURL }}">Бенчмарки «Лепестка» →</a>
+      {{ with site.GetPage "/lab" }}<a class="footer-link" href="{{ .RelPermalink }}">Лаборатория →</a>{{ end }}
       <a class="footer-link" href="{{ "tags/" | relLangURL }}">Все темы →</a>
     </div>
   </div>

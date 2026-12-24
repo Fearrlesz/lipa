@@ -3,7 +3,7 @@
 <article class="lab">
   <header class="lab-head">
     <div>
-      <div class="lab-mark">Лаборатория ЛИПЫ　/　01　 ·　20.12.2026</div>
+      <div class="lab-mark">Лаборатория ЛИПЫ　/　первый эксперимент　 ·　20.12.2026</div>
       <h1>Бенчмарки <em>«Лепестка»</em></h1>
       <p>Что изменилось, когда я дообучил Qwen2.5 на задачах сценариста? Сравниваю исходную модель и версию с LoRA на одних и тех же 20 примерах.</p>
     </div>
@@ -53,6 +53,7 @@
   <div class="lab-download">Скачать графики
   {{ range slice "16x9" "9x16" }}<a download href="{{ printf "images/Lepestok-Rose-%s.png" . | relURL }}">PNG · {{ replace . "x" "∶" }} ↓</a>{{ end }}
   </div>
+  {{ partial "lab/return.html" . }}
 </article>
 <script defer src="{{ "js/lab.js" | relURL }}"></script>
 {{ end }}

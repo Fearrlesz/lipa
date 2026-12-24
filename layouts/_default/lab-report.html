@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $key := .Params.benchmark }}
+{{ $report := index hugo.Data.lab $key }}
+{{ if not $report }}{{ errorf "Нет данных лаборатории %q для %s" $key .Path }}{{ end }}
+<article class="lab lab-report">
+  {{ partial "lab/header.html" . }}
+  <section class="lab-conclusion" aria-labelledby="pilot-conclusion">
+    <div class="lab-mark">Итог эксперимента</div>
+    <h2 id="pilot-conclusion">{{ $report.headline }}</h2>
+    <p>{{ $report.summary }}</p>
+    <dl class="lab-run-facts">
+      <div><dt>Train</dt><dd>{{ $report.run.train }}</dd></div>
+      <div><dt>Val</dt><dd>{{ $report.run.val }}</dd></div>
+      <div><dt>Test</dt><dd>{{ $report.run.test }}</dd></div>
+      <div><dt>Шагов</dt><dd>{{ $report.run.steps }}</dd></div>
+    </dl>
+  </section>
+  <nav class="lab-jump" aria-label="Оглавление результатов">
+    {{ range $report.groups }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
+    <a href="#methodology">Методика</a>
+  </nav>
+  {{ range $report.groups }}{{ partial "lab/comparison.html" . }}{{ end }}
+  <section class="lab-methodology" id="methodology" aria-label="Методика и ограничения">
+    <div class="lab-copy prose">{{ .Content }}</div>
+  </section>
+  <section class="lab-downloads" aria-labelledby="download-title">
+    <h2 id="download-title">Графики для публикации</h2>
+    <div class="lab-figure-grid">
+      {{ range $report.figures }}
+        <figure>
+          <a href="{{ .file | relURL }}"><img src="{{ .file | relURL }}" alt="{{ .alt }}" width="2400" height="1350" loading="lazy" decoding="async"></a>
+          <figcaption>{{ .title }} · <a href="{{ .file | relURL }}" download>Скачать PNG ↓</a></figcaption>
+        </figure>
+      {{ end }}
+    </div>
+  </section>
+  {{ partial "lab/return.html" . }}
+</article>
+{{ end }}

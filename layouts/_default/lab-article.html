@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="lab lab-article">
+  {{ partial "lab/header.html" . }}
+  <div class="lab-copy prose">{{ .Content }}</div>
+  {{ partial "lab/return.html" . }}
+</article>
+{{ end }}

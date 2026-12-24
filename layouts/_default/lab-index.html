@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="lab lab-index">
+  {{ partial "lab/header.html" . }}
+  <div class="lab-entries">
+    {{ range .RegularPages.ByWeight }}
+    <article class="lab-entry">
+      <div class="lab-entry-meta"><span>{{ .Params.kind_label }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Params.excerpt | default .Description }}</p>
+      <a class="lab-entry-link" href="{{ .RelPermalink }}">Читать <span aria-hidden="true">→</span><span class="sr-only">: {{ .Title }}</span></a>
+    </article>
+    {{ end }}
+    {{ with site.GetPage "/benchmarks" }}
+    <article class="lab-entry">
+      <div class="lab-entry-meta"><span>Архив экспериментов</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time></div>
+      <h2><a href="{{ .RelPermalink }}">Первый «Лепесток»: 20 примеров</a></h2>
+      <p>Первое сравнение адаптера и базовой Qwen на сценарных задачах. Сохранено без замены результатами расширенного пилота.</p>
+      <a class="lab-entry-link" href="{{ .RelPermalink }}">Читать <span aria-hidden="true">→</span><span class="sr-only">: первый эксперимент</span></a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

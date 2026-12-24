@@ -10,11 +10,13 @@
   </div>
 </section>
 
-<a class="lab-tease" href="{{ "benchmarks/" | relLangURL }}">
+{{ with site.GetPage "/lab" }}
+<a class="lab-tease" href="{{ .RelPermalink }}">
   <img src="{{ "images/leaf.svg" | relURL }}" width="54" height="54" alt="">
-  <span><small>Лаборатория · 01</small>Как «Лепесток» учился отвечать короче</span>
-  <span>Бенчмарки <i aria-hidden="true">↗︎</i></span>
+  <span><small>Лаборатория · 24.12.2026</small>«Лепесток»: грамматика, искусство и результаты пилота</span>
+  <span>Исследования <i aria-hidden="true">↗︎</i></span>
 </a>
+{{ end }}
 
 {{ with hugo.Data.name }}
 <section class="name-decode" aria-labelledby="name-decode-title">

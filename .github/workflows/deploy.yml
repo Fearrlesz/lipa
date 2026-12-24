@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: 22
       - run: hugo --minify
+      - run: python3 scripts/check_lab.py public
       - run: npx --yes pagefind@1.6.0 --site public --force-language ru
       - uses: actions/upload-pages-artifact@v3
         with:

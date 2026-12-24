@@ -1,0 +1,30 @@
+<section class="lab-comparison" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+  <h2 id="{{ .id }}-title">{{ .title }}</h2>
+  <p>{{ .description }}</p>
+  <div class="lab-table-wrap" role="region" aria-label="{{ .title }}" tabindex="0">
+    <table>
+      <thead>
+        <tr><th scope="col">Показатель</th><th scope="col">n</th><th scope="col">Qwen2.5</th><th scope="col">Лепесток</th><th scope="col">Δ</th></tr>
+      </thead>
+      <tbody>
+        {{ range .rows }}
+        {{ $format := printf "%%.%df" (int .digits) }}
+        {{ $deltaFormat := printf "%%+.%df" (int (.deltaDigits | default .digits)) }}
+        <tr>
+          <th scope="row">{{ .title }}</th>
+          <td>{{ .n }}</td>
+          {{ $row := . }}
+          {{ range slice "base" "adapter" }}
+            {{ $value := index $row . }}
+            <td class="lab-value lab-value--{{ . }}">
+              <span>{{ printf $format (float $value) | replaceRE "\\." "," }}{{ $row.unit }}</span>
+              <meter aria-hidden="true" min="0" max="{{ $row.max }}" value="{{ $value }}"></meter>
+            </td>
+          {{ end }}
+          <td>{{ printf $deltaFormat (float .delta) | replaceRE "\\." "," }}{{ .deltaUnit }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</section>
