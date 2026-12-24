@@ -149,3 +149,26 @@
   .lab-track i {animation:none}
   .lab-tabs button::after {transition:none}
 }
+
+/* Иллюстрация инициализации LoRA. */
+.lab-honeycomb {margin:2rem 0;border-block:1px solid var(--line-strong);padding:1.25rem 0;font-size:.85rem;line-height:1.5}
+.lab-honeycomb-title {font:400 clamp(1.35rem,3vw,1.85rem)/1.3 'Playfair Display',serif;margin-bottom:1.2rem}
+.lab-honeycomb-base {display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--bg-2);padding:1rem}
+.lab-honeycomb-base strong,.lab-honeycomb-base > div > span {display:block}
+.lab-honeycomb-base > div:first-child > span,.lab-honeycomb-note {color:#bac5d0}
+.lab-honeycomb-stages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-strong);margin-top:1px}
+.lab-honeycomb-stage {min-width:0;display:flex;flex-direction:column;gap:.65rem;background:var(--bg);padding:1rem}
+.lab-honeycomb-stage > strong {color:var(--pink-soft);font-size:1rem}
+.lab-honeycomb-product {display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin:.35rem 0}
+.lab-honeycomb-factor {display:grid;gap:.35rem;justify-items:center;min-width:0;color:var(--pink-soft)}
+.lab-honeycomb-op {color:var(--muted)}
+.lab-matrix {display:grid;grid-template-columns:1fr;gap:3px;width:max-content;max-width:100%}
+.lab-matrix--two {grid-template-columns:repeat(2,1fr)}
+.lab-matrix > span {display:grid;place-items:center;min-width:2.4em;min-height:2.6em;padding:.15em;background:var(--bg-3);border:1px solid var(--line-strong);font-variant-numeric:tabular-nums;font-size:.78rem}
+.lab-honeycomb-factor .lab-matrix > span {background:rgba(240,163,184,.09);border-color:rgba(240,163,184,.3)}
+.lab-honeycomb-result {margin-top:auto;padding-top:.6rem;border-top:1px solid var(--line);color:var(--cream)}
+.lab-honeycomb-flow {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .65rem;padding:1rem 0;color:var(--pink-soft)}
+.lab-honeycomb figcaption {margin-top:.4rem}
+@media(max-width:650px) {
+  .lab-honeycomb-stages {grid-template-columns:1fr}
+}

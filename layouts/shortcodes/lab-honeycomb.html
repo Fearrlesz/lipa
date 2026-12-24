@@ -1,0 +1,52 @@
+{{- $stages := slice
+  (dict "title" "При создании" "description" "A получает случайные числа, B — нули."
+    "matrices" (slice
+      (dict "name" "B" "cols" 1 "values" (slice "0" "0") "label" "B: 0, 0")
+      (dict "name" "A" "cols" 2 "values" (slice "0,6" "−0,3") "label" "A: 0,6; минус 0,3")
+      (dict "name" "BA" "cols" 2 "values" (slice "0" "0" "0" "0") "label" "BA: нулевая матрица"))
+    "result" "Поправка нулевая. Выход Qwen не меняется.")
+  (dict "title" "После нескольких шагов" "description" "Градиенты постепенно меняют числа в A и B."
+    "matrices" (slice
+      (dict "name" "B" "cols" 1 "values" (slice "0,5" "−0,2") "label" "B: 0,5; минус 0,2")
+      (dict "name" "A" "cols" 2 "values" (slice "0,4" "−0,2") "label" "A: 0,4; минус 0,2")
+      (dict "name" "BA" "cols" 2 "values" (slice "0,2" "−0,1" "−0,08" "0,04") "label" "BA: 0,2; минус 0,1; минус 0,08; 0,04"))
+    "result" "Поправка ненулевая. Размер матриц прежний.")
+-}}
+<figure class="lab-honeycomb" id="lora-initialization" aria-labelledby="lora-initialization-caption">
+  <div class="lab-honeycomb-title">Как меняются «соты» адаптера</div>
+  <div class="lab-honeycomb-base">
+    <div>
+      <strong>W · Qwen</strong>
+      <span>Исходные веса заморожены</span>
+    </div>
+    <div class="lab-matrix lab-matrix--two" role="img" aria-label="W: 0,8; минус 0,4; 0,2; 0,7. Не меняется на протяжении обучения.">
+      {{ range slice "0,8" "−0,4" "0,2" "0,7" }}<span aria-hidden="true">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+  <div class="lab-honeycomb-stages">
+    {{ range $stages }}
+    <div class="lab-honeycomb-stage">
+      <strong>{{ .title }}</strong>
+      <span class="lab-honeycomb-note">{{ .description }}</span>
+      <div class="lab-honeycomb-product">
+        {{ range $i, $matrix := .matrices }}
+        {{ if $i }}<span class="lab-honeycomb-op" aria-hidden="true">{{ if eq $i 1 }}×{{ else }}={{ end }}</span>{{ end }}
+        <div class="lab-honeycomb-factor">
+          <span aria-hidden="true">{{ .name }}</span>
+          <div class="lab-matrix{{ if eq .cols 2 }} lab-matrix--two{{ end }}" role="img" aria-label="{{ .label }}">
+            {{ range .values }}<span aria-hidden="true">{{ . }}</span>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+      <span class="lab-honeycomb-result">{{ .result }}</span>
+    </div>
+    {{ end }}
+  </div>
+  <div class="lab-honeycomb-flow" aria-label="Цикл обучения: пример, ошибка, градиенты, обновление A и B">
+    {{ range $i, $step := slice "Пример" "Ошибка" "Градиенты" "Обновление A и B" }}
+      {{ if $i }}<span aria-hidden="true">→</span>{{ end }}<span>{{ $step }}</span>
+    {{ end }}
+  </div>
+  <figcaption id="lora-initialization-caption">Условный пример линейного слоя 2 × 2 с rank = 1. Числа иллюстративные, не извлечены из весов «Лепестка»; масштаб α/r для простоты принят равным 1. Обучение обновляет значения, а не добавляет ячейки.</figcaption>
+</figure>

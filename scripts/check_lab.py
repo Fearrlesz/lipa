@@ -53,6 +53,8 @@ def main():
             assert target.exists(), (path, link)
     assert {PREFIX + path for path in paths[2:]} <= pages["lab/"].links
 
+    assert "lora-initialization" in pages["lab/lora-rank/"].ids
+
     report = pages["lab/pilot-v01/"]
     data = json.loads((ROOT / "data/lab/pilot_v01.json").read_text("utf-8"))
     expected = []
